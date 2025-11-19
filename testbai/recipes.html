@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Món Ngon Cùng Nam Ngư</title>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+        /* HEADER */
+        header{
+            background:#D8262F;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:100%;
+            height:80px;
+            position:relative;
+            z-index:10;
+        }
+        .logo img{height:55px;object-fit:contain;}
+
+        #menuToggle{
+            position:fixed;
+            top:22px;
+            right:22px;
+            font-size:32px;
+            color:white;
+            cursor:pointer;
+            z-index:1000;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            height: 100%;
+            background-color: #9e0000;
+            padding-top: 90px;
+            transform: translateX(100%);
+            transition: 0.35s ease;
+            z-index: 999;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.4);
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .mobile-menu.active {transform: translateX(0);}
+
+        /* -------- HERO RECIPES -------- */
+        .hero-recipes{
+            width:100%;
+            height:480px;
+            background:url('mon.jpg') center/cover no-repeat;
+            position:relative;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .hero-recipes::before{
+            content:"";
+            position:absolute;
+            top:0; left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.45);
+            z-index:1;
+        }
+
+        .hero-text{
+            position:relative;
+            z-index:5;
+            text-align:center;
+            line-height:1.2;
+        }
+
+        .title-white{
+            color:white;
+            font-size:58px;
+            font-weight:700;
+            text-shadow:0 4px 10px rgba(0,0,0,0.6);
+        }
+
+        .title-yellow{
+            color:#FFD221;
+            font-size:58px;
+            font-weight:700;
+            text-shadow:0 4px 10px rgba(0,0,0,0.6);
+        }
+
+        /* ===== RECIPE LIST GIỐNG HÌNH MẪU ===== */
+        .recipe-block{
+            width:100%;
+            padding:40px 0;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:30px;
+            background:#f7f0e6;
+        }
+
+        .recipe-row{
+            width:78%;
+            height:220px;
+            position:relative;
+            overflow:hidden;
+            border:2px solid #b3b3b3;
+        }
+
+        .recipe-row .bg-img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            filter:brightness(55%);
+        }
+
+        .recipe-title{
+            position:absolute;
+            top:20px;
+            left:50%;
+            transform:translateX(-50%);
+            color:#FFD221;
+            font-size:28px;
+            font-weight:700;
+            text-shadow:0 0 4px rgba(0,0,0,0.7);
+            text-align:center;
+            width:100%;
+        }
+
+        .recipe-thumb{
+            position:absolute;
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            bottom:20px;
+            left:50%;
+            transform:translateX(-50%);
+            border:3px solid white;
+            object-fit:cover;
+        }
+
+        /* FOOTER */
+        .footer{width:100%;background:#6E0000;color:#F8D97A;display:flex;justify-content:space-between;padding:30px 40px;flex-wrap:wrap;margin-top:40px;}
+        .footer-left{width:55%;display:flex;flex-direction:column;gap:25px;}
+        .footer-item{display:flex;align-items:flex-start;gap:12px;}
+        .footer-item .icon{font-size:24px;margin-top:3px;}
+        .footer-right{width:35%;text-align:right;}
+        @media(max-width:768px){
+            .footer{flex-direction:column;gap:25px;}
+            .footer-left,.footer-right{width:100%;text-align:left;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo"><img src="logo masan (2).png"></div>
+</header>
+
+<div id="menuToggle">&#9776;</div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Trang Chủ</a>
+    <a href="story.html">Câu Chuyện Nam Ngư</a>
+	<a href="products.html">Sản Phẩm</a>
+    <a href="campaigns.html">Tổng Hợp Các Chiến Dịch</a>
+	<a href="recipes.html">Món Ngon Cùng Nam Ngư</a>
+    <a href="contact.html">Liên Hệ</a>
+</div>
+
+<!-- ===== HERO RECIPES ===== -->
+<section class="hero-recipes">
+    <div class="hero-text">
+        <h1 class="title-white">Món ngon</h1>
+        <h1 class="title-yellow">Cùng Nam Ngư</h1>
+    </div>
+</section>
+
+<!-- ===== PRODUCT / DANH SÁCH MÓN NGON (GIỐNG HÌNH MẪU) ===== -->
+<!-- ===== PRODUCT / DANH SÁCH MÓN NGON (GIỐNG HÌNH MẪU) ===== -->
+<section class="recipe-block">
+
+    <!-- MÓN 1 -->
+    <div class="recipe-row">
+        <a href="https://youtu.be/iYtBlBd8zJA?si=uZhNnh8fexNcF1Pz" target="_blank">
+            <img src="trung.png" class="bg-img">
+        </a>
+
+        <h3 class="recipe-title">Trứng ốp la rim mắm ớt tỏi Lý Sơn</h3>
+
+        <a href="https://youtu.be/iYtBlBd8zJA?si=uZhNnh8fexNcF1Pz" target="_blank">
+            <img src="trontrung.png" class="recipe-thumb">
+        </a>
+    </div>
+
+    <!-- MÓN 2 -->
+    <div class="recipe-row">
+        <a href="https://youtu.be/Qm1kIu29rnY?si=O1eKwRynI0SKusSZ" target="_blank">
+            <img src="nennom.png" class="bg-img">
+        </a>
+
+        <h3 class="recipe-title">Nộm sứa tai heo</h3>
+
+        <a href="https://youtu.be/Qm1kIu29rnY?si=O1eKwRynI0SKusSZ" target="_blank">
+            <img src="tronnom.png" class="recipe-thumb">
+        </a>
+    </div>
+
+    <!-- MÓN 3 -->
+    <div class="recipe-row">
+        <a href="https://youtu.be/CWdvSIN4HkE?si=RNdkQzvZv17DwiAe" target="_blank">
+            <img src="nenca.png" class="bg-img">
+        </a>
+
+        <h3 class="recipe-title">Cá hồi chiên mắm ớt tỏi Lý Sơn</h3>
+
+        <a href="https://youtu.be/CWdvSIN4HkE?si=RNdkQzvZv17DwiAe" target="_blank">
+            <img src="tronca.png" class="recipe-thumb">
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <div class="footer-item"><span class="icon">📍</span><div class="text"><h3>CÔNG TY CỔ PHẦN HÀNG TIÊU DÙNG MASAN</h3><p>Tòa nhà Central Plaza, Số 17 Lê Duẩn, P. Bến Nghé, Quận 1, TP. HCM</p></div></div>
+        <div class="footer-item"><span class="icon">📞</span><div class="text"><p>Hotline:</p><p class="highlight">02862556560</p></div></div>
+        <div class="footer-item"><span class="icon">📱</span><div class="text"><p>Phản ánh chất lượng dịch vụ:</p><p class="highlight">0945761070</p></div></div>
+        <div class="footer-item"><span class="icon">✉️</span><div class="text"><p>Email liên hệ:</p><a href="mailto:info@mht.masangroup.com" class="highlight">info@mht.masangroup.com</a></div></div>
+    </div>
+
+    <div class="footer-right">
+        <label>Liên hệ với chúng tôi:</label>
+        <div class="email-box"><input type="email" placeholder="Enter Email"><button class="email-btn">✉</button></div>
+        <div class="brand-logos"><img src="cumlogo.png"></div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", () => menu.classList.toggle("active"));
+</script>
+
+</body>
+</html>

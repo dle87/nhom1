@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masan Consumer</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        header{background:#D8262F;height:95px;padding:0 35px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,0.35);}
+        header .logo img{height:60px;object-fit:contain;}
+        #menuToggle{font-size:34px;color:white;cursor:pointer;}
+        .mobile-menu{position:fixed;top:0;right:0;width:260px;height:100%;background:#9e0000;padding-top:110px;transform:translateX(100%);transition:.35s;z-index:999;}
+        .mobile-menu a{display:block;padding:18px 25px;color:#fff;font-size:20px;font-weight:bold;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2);}
+        .mobile-menu.active{transform:translateX(0);}
+        #heroMain{width:200px;height:200px;object-fit:contain;background:#8b0000;padding:10px;border-radius:8px;}
+        .heroSmall{width:72px;height:72px;object-fit:contain;background:#8b0000;padding:5px;border-radius:6px;}
+        .product-section{padding:40px 20px;text-align:center;}
+        .product-title{font-size:32px;color:#D8262F;font-weight:bold;margin-bottom:25px;}
+        .product-wrapper{display:flex;gap:20px;overflow-x:auto;padding-bottom:15px;}
+        .product-card{background:#D86868;padding:15px;border-radius:10px;transition:.3s;color:#FFEFB3;min-width:250px;cursor:pointer;}
+        .product-card img{width:100%;height:180px;object-fit:contain;background:white;padding:10px;border-radius:10px;margin-bottom:12px;}
+        .footer{width:100%;background:#6E0000;color:#F8D97A;padding:35px 45px;display:flex;justify-content:space-between;flex-wrap:wrap;}
+        @media(max-width:768px){.footer{flex-direction:column;gap:30px;}}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="logo masan (2).png"></div>
+    <div id="menuToggle">&#9776;</div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Trang Chủ</a>
+    <a href="story.html">Câu Chuyện Nam Ngư</a>
+    <a href="products.html">Sản Phẩm</a>
+    <a href="campaigns.html">Tổng Hợp Các Chiến Dịch</a>
+    <a href="recipes.html">Món Ngon Cùng Nam Ngư</a>
+    <a href="contact.html">Liên Hệ</a>
+</div>
+
+<section class="hero-product" style="padding:40px 20px;background:#FFF3E6;display:flex;gap:25px;flex-wrap:wrap;">
+    <div class="hero-left" style="display:flex;gap:12px;">
+        <img id="heroMain" src="toilyson.png">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+            <img class="heroSmall" src="toilyson.png">
+            <img class="heroSmall" src="toilyson.png">
+        </div>
+    </div>
+    <div class="hero-right" style="max-width:550px;">
+        <h2 id="heroName" style="font-size:22px;font-weight:bold;color:#8b0000;margin-bottom:10px;">Nước Mắm Nam Ngư Ớt Tỏi Lý Sơn - 300ml</h2>
+        <p id="heroDesc" style="font-size:16px;line-height:1.6;margin-bottom:15px;">Nam Ngư Ớt Tỏi Lý Sơn là sự kết hợp tuyệt hảo giữa nước mắm Nam Ngư đậm đà và tỏi Lý Sơn trứ danh.</p>
+        <p style="font-weight:bold;margin-top:20px;margin-bottom:10px;color:#8b0000;">XEM THÊM VÀ MUA HÀNG TẠI:</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a id="linkShopee" href="#" style="background:#FF5722;padding:10px 18px;border-radius:6px;color:white;font-weight:bold;text-decoration:none;">SHOPEE</a>
+            <a id="linkLazada" href="#" style="background:#1F3BB3;padding:10px 18px;border-radius:6px;color:white;font-weight:bold;text-decoration:none;">LAZADA</a>
+            <a id="linkTikTok" href="#" style="background:black;padding:10px 18px;border-radius:6px;color:white;font-weight:bold;text-decoration:none;">TIKTOK</a>
+        </div>
+    </div>
+</section>
+
+<section class="product-section">
+    <h2 class="product-title">Sản phẩm nổi bật</h2>
+    <div class="product-wrapper">
+        <div class="product-card" data-id="cacom"><img src="cacom.png"><h3>Nam Ngư Cá Cơm Tươi</h3><p class="price">59.000 VND</p></div>
+        <div class="product-card" data-id="hx"><img src="hx.png"><h3>Nam Ngư Hương Xưa</h3><p class="price">42.500 VND</p></div>
+        <div class="product-card" data-id="toilyson"><img src="toilyson.png"><h3>Nam Ngư Ớt Tỏi Lý Sơn</h3><p class="price">35.000 VND</p></div>
+        <div class="product-card" data-id="me"><img src="me.png"><h3>Nam Ngư Me Tươi Nam Bộ</h3><p class="price">30.000 VND</p></div>
+        <div class="product-card" data-id="gold"><img src="gold.png"><h3>Nam Ngư Nhãn Vàng</h3><p class="price">50.500 VND</p></div>
+        <div class="product-card" data-id="de2"><img src="de2.png"><h3>Nam Ngư Đệ Nhị</h3><p class="price">30.500 VND</p></div>
+        <div class="product-card" data-id="kson"><img src="kson.png"><h3>Nam Ngư Ớt Gừng Kỳ Sơn</h3><p class="price">32.000 VND</p></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div>© Masan Consumer</div>
+</footer>
+
+<script>
+document.getElementById("menuToggle").onclick=()=>document.getElementById("mobileMenu").classList.toggle("active");
+
+const productData={
+    cacom:{name:"Nam Ngư Cá Cơm Tươi",desc:"Đậm đà thơm ngon.",imgMain:"cacom.png",imgSmall:["cacom.png","cacom.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    hx:{name:"Nam Ngư Hương Xưa",desc:"Mang hương vị truyền thống.",imgMain:"hx.png",imgSmall:["hx.png","hx.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    toilyson:{name:"Nam Ngư Ớt Tỏi Lý Sơn",desc:"Vị cay nhẹ hài hòa.",imgMain:"toilyson.png",imgSmall:["toilyson.png","toilyson.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    me:{name:"Nam Ngư Me Tươi Nam Bộ",desc:"Vị me chua ngọt.",imgMain:"me.png",imgSmall:["me.png","me.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    gold:{name:"Nam Ngư Nhãn Vàng",desc:"Vị ngọt hậu đặc trưng.",imgMain:"gold.png",imgSmall:["gold.png","gold.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    de2:{name:"Nam Ngư Đệ Nhị",desc:"Hương vị quen thuộc.",imgMain:"de2.png",imgSmall:["de2.png","de2.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"},
+    kson:{name:"Nam Ngư Ớt Gừng Kỳ Sơn",desc:"Cay the đặc trưng gừng Kỳ Sơn.",imgMain:"kson.png",imgSmall:["kson.png","kson.png"],shopee:"https://shopee.vn/masan.official.store",lazada:"https://www.lazada.vn/shop/masan-consumer",tiktok:"https://www.tiktok.com/@namnguofficial"}
+};
+
+const urlParams=new URLSearchParams(window.location.search);
+const productID=urlParams.get("id");
+
+const heroMain=document.getElementById("heroMain");
+const heroName=document.getElementById("heroName");
+const heroDesc=document.getElementById("heroDesc");
+const heroSmallImgs=document.querySelectorAll(".heroSmall");
+const linkShopee=document.getElementById("linkShopee");
+const linkLazada=document.getElementById("linkLazada");
+const linkTikTok=document.getElementById("linkTikTok");
+
+if(productID&&productData[productID]) loadProduct(productID);
+
+document.querySelectorAll(".product-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+        loadProduct(card.getAttribute("data-id"));
+        window.scrollTo({top:0,behavior:"smooth"});
+    });
+});
+
+function loadProduct(id){
+    const p=productData[id];
+    heroName.textContent=p.name;
+    heroDesc.textContent=p.desc;
+    heroMain.src=p.imgMain;
+    heroSmallImgs.forEach((img,i)=>img.src=p.imgSmall[i]);
+    linkShopee.href=p.shopee;
+    linkLazada.href=p.lazada;
+    linkTikTok.href=p.tiktok;
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+    if(!productID) loadProduct("toilyson");
+});
+</script>
+
+</body>
+</html>

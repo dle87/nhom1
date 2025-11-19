@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu Chuyện Nam Ngư</title>
+
+    <style> 
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        /* HEADER */
+        header{
+            background:#D8262F;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:100%;
+            height:80px;
+            position:relative;
+            z-index:10;
+        }
+        .logo img{height:55px;object-fit:contain;}
+
+        /* MENU BUTTON */
+        #menuToggle{
+            position:fixed;
+            top:22px;
+            right:22px;
+            font-size:32px;
+            color:white;
+            cursor:pointer;
+            z-index:1000;
+        }
+
+        /* SLIDE MENU */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            height: 100%;
+            background-color: #9e0000;
+            padding-top: 90px;
+            transform: translateX(100%);
+            transition: 0.35s ease;
+            z-index: 999;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.4);
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* HERO SECTION */
+        .hero{
+            width:100%;
+            height:380px;
+            background:url('timan.png') center/cover no-repeat;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            font-size:64px;
+            font-weight:bold;
+            color:white;
+            -webkit-text-stroke:2px black;
+            position:relative;
+            margin-bottom:60px; /* TÁCH HERO RA KHỎI PHẦN SAU */
+        }
+
+        /* STORY NEW LAYOUT */
+        .story-wrapper{
+            max-width:1100px;
+            margin:40px auto;
+            display:flex;
+            gap:30px;
+            padding:0 20px;
+        }
+
+        .story-left{
+            flex:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .story-left img{
+            width:100%;
+            border-radius:8px;
+            object-fit:cover;
+            box-shadow:0px 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .story-right{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+            justify-content:flex-start;
+        }
+
+        .story-box{
+            background:white;
+            border:3px solid black;
+            padding:25px;
+            border-radius:6px;
+            font-size:18px;
+            line-height:1.7;
+            box-shadow:0px 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .story-btn-wrap{
+            display:flex;
+            justify-content:flex-end;
+        }
+
+        .more-btn{
+            background:#D8262F;
+            color:white;
+            padding:12px 25px;
+            font-weight:bold;
+            text-decoration:none;
+            border-radius:4px;
+            transition:0.25s;
+        }
+
+        .more-btn:hover{
+            background:#b30000;
+        }
+
+
+        /* FOOTER */
+        .footer{width:100%;background:#6E0000;color:#F8D97A;display:flex;justify-content:space-between;padding:30px 40px;flex-wrap:wrap;margin-top:40px;}
+        .footer-left{width:55%;display:flex;flex-direction:column;gap:25px;}
+        .footer-item{display:flex;align-items:flex-start;gap:12px;}
+        .footer-right{width:35%;text-align:right;}
+
+        /* MOBILE */
+        @media(max-width:768px){
+            .footer{flex-direction:column;gap:25px;}
+            .footer-left,.footer-right{width:100%;text-align:left;}
+
+            .story-wrapper{
+                flex-direction:column;
+            }
+
+            .story-btn-wrap{
+                justify-content:center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"><img src="logo masan (2).png"></div>
+</header>
+
+<div id="menuToggle">&#9776;</div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Trang Chủ</a>
+    <a href="story.html">Câu Chuyện Nam Ngư</a>
+	<a href="products.html">Sản Phẩm</a>
+    <a href="campaigns.html">Tổng Hợp Các Chiến Dịch</a>
+	<a href="recipes.html">Món Ngon Cùng Nam Ngư</a>
+    <a href="contact.html">Liên Hệ</a>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <div class="hero-text" style="position:absolute; z-index:5; font-size:64px; font-weight:bold; color:white; -webkit-text-stroke:2px black; text-align:center;">
+        Câu Chuyện Nam Ngư
+    </div>
+    <img src="anhchen.jpg" alt="Hero Image" style="width:100%; height:auto; max-width:900px; z-index:1;">
+</div>
+
+
+<!-- NEW TWO-COLUMN STORY LAYOUT -->
+<div class="story-wrapper">
+
+    <!-- LEFT IMAGE -->
+    <div class="story-left">
+        <img src="anhphu2.jpg" alt="Ảnh minh hoạ nước mắm">
+    </div>
+
+    <!-- RIGHT STORY BOX -->
+    <div class="story-right">
+        <div class="story-box">
+
+            <p>
+                Là thương hiệu nước mắm đồng hành cùng hàng triệu gia đình Việt từ năm 2007, Nam Ngư không ngừng nỗ lực và cải tiến để mang đến những sản phẩm phù hợp khẩu vị, giá thành hợp lý, đạt chuẩn an toàn. Minh chứng rõ nhất, hơn 10 năm liên tiếp, các sản phẩm nước mắm Nam Ngư xuất sắc năm trong Top 3 thương hiệu được lựa chọn nhiều nhất tại Việt Nam (theo Brand Footprint do Kantar WorldPanel công bố).
+            </p>
+
+        </div>
+
+        <!-- Button under story box -->
+        <div class="story-btn-wrap">
+            <a class="more-btn" 
+               href="https://vi.wikipedia.org/wiki/Masan_Consumer" 
+               target="_blank">
+               Tìm hiểu thêm
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer class="footer">
+    <div class="footer-left">
+        <div class="footer-item"><span>📍</span><div><h3>CÔNG TY CỔ PHẦN HÀNG TIÊU DÙNG MASAN</h3><p>Tòa nhà Central Plaza, Số 17 Lê Duẩn, Quận 1, TP. HCM</p></div></div>
+        <div class="footer-item"><span>📞</span><div><p>Hotline: 02862556560</p></div></div>
+        <div class="footer-item"><span>📱</span><div><p>Phản ánh dịch vụ: 0945761070</p></div></div>
+        <div class="footer-item"><span>✉️</span><div><p>Email: info@mht.masangroup.com</p></div></div>
+    </div>
+
+    <div class="footer-right">
+        <label>Liên hệ với chúng tôi:</label>
+        <div><input type="email" placeholder="Enter Email"><button>✉</button></div>
+        <div><img src="cumlogo.png"></div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", () => menu.classList.toggle("active"));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ Nam Ngư</title>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+
+        /* HEADER */
+        header{
+            background:#D8262F;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:100%;
+            height:80px;
+            position:relative;
+            z-index:10;
+        }
+        .logo img{height:55px;object-fit:contain;}
+
+        #menuToggle{
+            position:fixed;
+            top:22px;
+            right:22px;
+            font-size:32px;
+            color:white;
+            cursor:pointer;
+            z-index:1000;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            height: 100%;
+            background-color: #9e0000;
+            padding-top: 90px;
+            transform: translateX(100%);
+            transition: 0.35s ease;
+            z-index: 999;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.4);
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .mobile-menu.active {transform: translateX(0);}
+
+        /* HERO CONTACT */
+        .hero-contact{
+            width:100%;
+            background:#FFD221;
+            padding:60px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+
+        .hero-left{
+            flex:1;
+            min-width:250px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .hero-left img{
+            width:100%;
+            height:100%;
+            object-fit:contain;
+        }
+
+        .hero-right{
+            flex:2;
+            min-width:280px;
+        }
+
+        .hero-right h2{
+            font-size:26px;
+            font-weight:bold;
+            margin-bottom:20px;
+            text-align:center;
+        }
+
+        .form-group{
+            display:flex;
+            gap:20px;
+            margin-bottom:20px;
+            flex-wrap:wrap;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:12px 15px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        textarea{
+            height:160px;
+            resize:none;
+        }
+
+        button{
+            background:#222;
+            color:white;
+            padding:12px 28px;
+            font-size:16px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            display:block;
+            margin-top:10px;
+        }
+
+        /* SOCIAL BOX */
+        .social-box{
+            background:white;
+            width:70px;
+            padding:20px 0;
+            border-radius:12px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:22px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .social-box a{
+            width:50px;
+            height:50px;
+            background:white;
+            border-radius:12px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            box-shadow:0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .social-box img{
+            width:28px;
+            height:28px;
+            object-fit:contain;
+            transition:0.2s;
+        }
+
+        .social-box a:hover img{
+            transform:scale(1.1);
+        }
+
+        /* PRODUCT SECTION */
+        .product-section{
+            padding:50px 40px;
+            background:#F8F5F0;
+            display:flex;
+            justify-content:space-between;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+
+        .product-container{
+            width:100%;
+            display:flex;
+            justify-content:space-between;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+
+        .product-info{
+            flex:1;
+            min-width:280px;
+            font-size:18px;
+            line-height:1.6;
+        }
+
+        .product-info a{
+            color:#0066cc;
+            text-decoration:none;
+        }
+
+        .product-info .map-link{
+            display:inline-block;
+            margin-top:15px;
+            font-weight:bold;
+        }
+
+        .product-map{
+            flex:1;
+            min-width:320px;
+        }
+
+        .product-map iframe{
+            width:100%;
+            height:350px;
+            border:0;
+            border-radius:10px;
+        }
+
+        /* FOOTER */
+        .footer{width:100%;background:#6E0000;color:#F8D97A;display:flex;justify-content:space-between;padding:30px 40px;flex-wrap:wrap;margin-top:40px;}
+        .footer-left{width:55%;display:flex;flex-direction:column;gap:25px;}
+        .footer-item{display:flex;align-items:flex-start;gap:12px;}
+        .footer-item .icon{font-size:24px;margin-top:3px;}
+        .footer-right{width:35%;text-align:right;}
+        @media(max-width:768px){
+            .footer{flex-direction:column;gap:25px;}
+            .footer-left,.footer-right{width:100%;text-align:left;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><img src="logo masan (2).png"></div>
+</header>
+
+<div id="menuToggle">&#9776;</div>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Trang Chủ</a>
+    <a href="story.html">Câu Chuyện Nam Ngư</a>
+    <a href="products.html">Sản Phẩm</a>
+    <a href="campaigns.html">Tổng Hợp Các Chiến Dịch</a>
+    <a href="recipes.html">Món Ngon Cùng Nam Ngư</a>
+    <a href="contact.html">Liên Hệ</a>
+</div>
+
+<section class="hero-contact">
+
+    <div class="hero-left">
+        <img src="lien.png" alt="sản phẩm">
+    </div>
+
+    <div style="display:flex; align-items:flex-start; gap:30px;">
+        <div class="hero-right">
+            <h2>Bạn cần hỗ trợ? Hãy liên hệ với chúng tôi!</h2>
+
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Họ và tên" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+
+                <textarea id="message" placeholder="Tin nhắn" required></textarea>
+
+                <button type="submit">Gửi</button>
+
+                <p id="successMsg" style="color:green; margin-top:15px; font-weight:bold; display:none;">
+                    Cảm ơn bạn! Chúng tôi đã nhận được thông tin và sẽ phản hồi bạn sớm nhất.
+                </p>
+            </form>
+        </div>
+
+        <div class="social-box">
+            <a href="https://www.facebook.com/people/Nam-Ng%C6%B0/61554907263106/" target="_blank"><img src="face.png" alt="Facebook"></a>
+            <a href="https://youtube.com/@namngu5632?si=orh_ykhQote4qwh0" target="_blank"><img src="you.png" alt="YouTube"></a>
+            <a href="https://www.tiktok.com/@namnguofficial" target="_blank"><img src="tik.png" alt="TikTok"></a>
+            <a href="https://shopee.vn/masan.official.store?entryPoint=ShopBySearch" target="_blank"><img src="shop.png" alt="Shopee"></a>
+            <a href="https://www.lazada.vn/shop/masan-consumer/" target="_blank"><img src="laza.png" alt="Lazada"></a>
+        </div>
+    </div>
+
+</section>
+
+<section class="product-section">
+    <div class="product-container">
+
+        <div class="product-info">
+            <p><strong>Công ty Cổ phần Hàng tiêu dùng Masan</strong><br>
+            (Masan Consumer Corporation):</p>
+
+            <p><strong>Trụ sở:</strong> 23 Lê Duẩn, Phường Bến Nghé,<br>Quận 1</p>
+
+            <p><strong>Nơi sản xuất:</strong> Công ty TNHH Một thành viên Công nghiệp</p>
+
+            <p><strong>Website:</strong> 
+                <a href="https://mamnamngu.com/" target="_blank">https://mamnamngu.com/</a>
+            </p>
+
+            <p><strong>Hotline:</strong> 18006068</p>
+
+            <a class="map-link" href="https://maps.google.com/?q=23+Lê+Duẩn" target="_blank">Bản đồ lớn hơn</a>
+        </div>
+
+        <div class="product-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.403483866831!2d106.69911277585457!3d10.779785759203822!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f40d82bdbc5%3A0x340f0e42d6a2dff1!2zMjMgTMOqIER14bqtbiwgQsOqbiBOZ2jhu4ssIFF14bqtbiAxLCBUaOG7pyBDaMOidSwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1709302872345!5m2!1svi!2s" 
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-left">
+        <div class="footer-item"><span class="icon">📍</span>
+            <div class="text">
+                <h3>CÔNG TY CỔ PHẦN HÀNG TIÊU DÙNG MASAN</h3>
+                <p>Tòa nhà Central Plaza, Số 17 Lê Duẩn, P. Bến Nghé, Quận 1, TP. HCM</p>
+            </div>
+        </div>
+        <div class="footer-item"><span class="icon">📞</span>
+            <div class="text"><p>Hotline:</p><p class="highlight">02862556560</p></div>
+        </div>
+        <div class="footer-item"><span class="icon">📱</span>
+            <div class="text"><p>Phản ánh chất lượng dịch vụ:</p><p class="highlight">0945761070</p></div>
+        </div>
+        <div class="footer-item"><span class="icon">✉️</span>
+            <div class="text"><p>Email liên hệ:</p>
+                <a href="mailto:info@mht.masangroup.com" class="highlight">info@mht.masangroup.com</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-right">
+        <label>Liên hệ với chúng tôi:</label>
+        <div class="email-box"><input type="email" placeholder="Enter Email"><button class="email-btn">✉</button></div>
+        <div class="brand-logos"><img src="cumlogo.png"></div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", () => menu.classList.toggle("active"));
+
+function submitForm(event){
+    event.preventDefault();
+    document.getElementById("successMsg").style.display = "block";
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>

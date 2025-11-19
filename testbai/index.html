@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masan Consumer</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        /* HEADER */
+        header{
+            background:#D8262F;
+            padding:20px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            width:100%;
+            height:80px;
+            position:relative;
+            z-index:10;
+        }
+        .logo img{height:55px;object-fit:contain;}
+
+        /* MENU BUTTON */
+        #menuToggle{
+            position:fixed;
+            top:22px;
+            right:22px;
+            font-size:32px;
+            color:white;
+            cursor:pointer;
+            z-index:1000;
+        }
+
+        /* SLIDE MENU */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 260px;
+            height: 100%;
+            background-color: #9e0000;
+            padding-top: 90px;
+            transform: translateX(100%);
+            transition: 0.35s ease;
+            z-index: 999;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.4);
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 18px 25px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .hero img{width:100%;height:auto;display:block;object-fit:cover;object-position:top;}
+
+        /* PRODUCT SECTION */
+        .product-section{padding:40px 20px;text-align:center;}
+        .product-title{font-size:32px;color:#D8262F;font-weight:bold;margin-bottom:25px;}
+
+        .product-wrapper{display:flex;gap:20px;overflow-x:auto;padding-bottom:15px;scroll-snap-type:x mandatory;}
+
+        .product-card{
+            background:#D86868;
+            border:none;
+            padding:15px;
+            position:relative;
+            border-radius:10px;
+            transition:.3s;
+            color:#FFEFB3;
+            min-width:250px;
+            cursor:pointer;
+        }
+        .product-card:hover{transform:scale(1.03);box-shadow:0 6px 15px rgba(0,0,0,0.25);}
+        .product-card img{width:100%;height:200px;object-fit:contain;margin-bottom:10px;}
+        .product-card h3{font-size:20px;font-weight:bold;color:#FFEFB3;text-transform:uppercase;text-shadow:2px 2px 3px rgba(0,0,0,0.25);margin-bottom:10px;}
+        .price{font-size:18px;font-weight:bold;color:#FFF7C9;margin-bottom:12px;}
+        .add-btn{width:32px;height:32px;border-radius:6px;background:white;color:#D8262F;border:2px solid #D8262F;font-size:22px;font-weight:bold;cursor:pointer;position:absolute;bottom:10px;right:10px;}
+        .add-btn:hover{background:#ffefef;}
+
+        /* STORY */
+        .story-section{width:100%;text-align:center;margin-top:40px;}
+        .story-header{background:#F8D97A;padding:20px 0;font-size:30px;font-weight:bold;color:white;cursor:pointer;user-select:none;display:block;width:100%;text-align:center;text-decoration:none;}
+        .story-content{max-width:1100px;margin:auto;padding:40px;background:#fff8dc;display:none;font-size:20px;line-height:1.8;color:#444;}
+        .story-content.show{display:block;}
+
+        /* FOOTER */
+        .footer{width:100%;background:#6E0000;color:#F8D97A;display:flex;justify-content:space-between;padding:30px 40px;flex-wrap:wrap;}
+        .footer-left{width:55%;display:flex;flex-direction:column;gap:25px;}
+        .footer-item{display:flex;align-items:flex-start;gap:12px;}
+        .footer-item .icon{font-size:24px;margin-top:3px;}
+        .footer-right{width:35%;text-align:right;}
+
+        @media(max-width:768px){
+            .footer{flex-direction:column;gap:25px;}
+            .footer-left,.footer-right{width:100%;text-align:left;}
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo"><img src="logo masan (2).png"></div>
+</header>
+
+<!-- MENU BUTTON -->
+<div id="menuToggle">&#9776;</div>
+
+<!-- SLIDE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Trang Chủ</a>
+    <a href="story.html">Câu Chuyện Nam Ngư</a>
+	<a href="products.html">Sản Phẩm</a>
+    <a href="campaigns.html">Tổng Hợp Các Chiến Dịch</a>
+	<a href="recipes.html">Món Ngon Cùng Nam Ngư</a>
+    <a href="contact.html">Liên Hệ</a>
+</div>
+
+
+<section class="hero"><img src="phần 2.png"></section>
+<section class="product-section">
+    <h2 class="product-title">Sản phẩm nổi bật</h2>
+    <div class="product-wrapper">
+
+    <a class="product-card" href="products.html?id=cacom" data-id="cacom">
+        <img src="cacom.png">
+        <h3>Nam Ngư Cá Cơm Tươi Phú Quốc</h3>
+        <p class="price">59.000 VND</p>
+    </a>
+
+    <a class="product-card" href="products.html?id=hx" data-id="hx">
+        <img src="hx.png">
+        <h3>Nam Ngư Hương Xưa</h3>
+        <p class="price">42.500 VND</p>
+    </a>
+
+    <a class="product-card" href="products.html?id=toilyson" data-id="toilyson">
+        <img src="toilyson.png">
+        <h3>Nam Ngư Ớt Tỏi Lý Sơn</h3>
+        <p class="price">35.000 VND</p>
+    </a>
+
+    <a class="product-card" href="products.html?id=me" data-id="me">
+        <img src="me.png">
+        <h3>Nam Ngư Me Tươi Nam Bộ</h3>
+        <p class="price">30.000 VND</p>
+    </a>
+
+    <a class="product-card" href="products.html?id=gold" data-id="gold">
+        <img src="gold.png">
+        <h3>Nam Ngư Nhãn Vàng</h3>
+        <p class="price">50.500 VND</p>
+    </a>
+
+    <a class="product-card" href="products.html?id=de2" data-id="de2">
+        <img src="de2.png">
+        <h3>Nam Ngư Đệ Nhị</h3>
+        <p class="price">30.500 VND</p>
+    </a>
+	
+	 <a class="product-card" href="products.html?id=kson" data-id="kson">
+        <img src="kson.png">
+        <h3>Nam Ngư Ớt Gừng Kỳ Sơn</h3>
+        <p class="price">30.500 VND</p>
+    </a>
+
+</div>
+
+</section>
+
+<section class="story-section">
+    <a class="story-header" href="story.html">➤ Câu chuyện Nam Ngư ➤</a>
+</section>
+
+<footer class="footer">
+    <div class="footer-left">
+        <div class="footer-item"><span class="icon">📍</span><div class="text"><h3>CÔNG TY CỔ PHẦN HÀNG TIÊU DÙNG MASAN</h3><p>Tòa nhà Central Plaza, Số 17 Lê Duẩn, P. Bến Nghé, Quận 1, TP. HCM</p></div></div>
+        <div class="footer-item"><span class="icon">📞</span><div class="text"><p>Hotline:</p><p class="highlight">02862556560</p></div></div>
+        <div class="footer-item"><span class="icon">📱</span><div class="text"><p>Phản ánh chất lượng dịch vụ:</p><p class="highlight">0945761070</p></div></div>
+        <div class="footer-item"><span class="icon">✉️</span><div class="text"><p>Email liên hệ:</p><a href="mailto:info@mht.masangroup.com" class="highlight">info@mht.masangroup.com</a></div></div>
+    </div>
+    <div class="footer-right">
+        <label>Liên hệ với chúng tôi:</label>
+        <div class="email-box"><input type="email" placeholder="Enter Email"><button class="email-btn">✉</button></div>
+        <div class="brand-logos"><img src="cumlogo.png"></div>
+    </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuToggle");
+const menu = document.getElementById("mobileMenu");
+menuBtn.addEventListener("click", () => menu.classList.toggle("active"));
+
+function toggleStory(){
+    document.getElementById("story-content").classList.toggle("show");
+}
+</script>
+</body>
+</html>
